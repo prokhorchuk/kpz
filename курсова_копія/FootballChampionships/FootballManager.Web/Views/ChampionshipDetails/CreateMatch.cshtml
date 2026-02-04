@@ -1,0 +1,72 @@
+﻿@model FootballManager.Web.Models.Match
+
+@{
+    ViewBag.Title = "Створити матч";
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow border-0">
+                <div class="card-header bg-primary text-white py-3">
+                    <h4 class="mb-0 text-center">📅 Додати новий матч до розкладу</h4>
+                </div>
+                <div class="card-body p-4">
+                    @using (Html.BeginForm())
+                    {
+                        @Html.AntiForgeryToken()
+                        @* Champ_ID передається приховано з контролера *@
+                        @Html.Hidden("Champ_ID", (int)ViewBag.Champ_ID)
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold">Тур</label>
+                                @Html.EditorFor(model => model.Round, new { htmlAttributes = new { @class = "form-control", type = "number", min = "1" } })
+                                @Html.ValidationMessageFor(model => model.Round, "", new { @class = "text-danger" })
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold">Дата та час</label>
+                                @* Використовуємо формат рядка для коректного відображення календаря *@
+                                @Html.TextBoxFor(model => model.MatchDate, "{0:yyyy-MM-ddTHH:mm}", new { @class = "form-control", type = "datetime-local" })
+                                @Html.ValidationMessageFor(model => model.MatchDate, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold">Господарі</label>
+                                @Html.DropDownList("HomeTeam_ID", null, "-- Оберіть команду --", new { @class = "form-select" })
+                                @Html.ValidationMessageFor(model => model.HomeTeam_ID, "", new { @class = "text-danger" })
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold">Гості</label>
+                                @Html.DropDownList("AwayTeam_ID", null, "-- Оберіть команду --", new { @class = "form-select" })
+                                @Html.ValidationMessageFor(model => model.AwayTeam_ID, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold">Стадіон</label>
+                                @Html.DropDownList("Stadium_ID", null, new { @class = "form-select" })
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold">Арбітр</label>
+                                @Html.DropDownList("Referee_ID", null, new { @class = "form-select" })
+                            </div>
+                        </div>
+
+                        <div class="d-grid gap-2 mt-4">
+                            <button type="submit" class="btn btn-primary fw-bold text-uppercase">Зберегти матч</button>
+                            <a href="@Url.Action("Details", new { id = ViewBag.Champ_ID })" class="btn btn-outline-secondary">Скасувати</a>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}

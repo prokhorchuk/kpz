@@ -1,0 +1,39 @@
+﻿@model FootballManager.Web.Models.User
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-4">
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-primary text-white text-center py-3">
+                    <h4 class="mb-0">Вхід у систему</h4>
+                </div>
+                <div class="card-body p-4">
+                    @using (Html.BeginForm("Login", "Account", FormMethod.Post))
+                    {
+                        @Html.AntiForgeryToken()
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Логін</label>
+                            <input type="text" name="login" class="form-control" placeholder="Введіть логін" required />
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Пароль</label>
+                            <input type="password" name="password" class="form-control" placeholder="Введіть пароль" required />
+                        </div>
+
+                        if (ViewBag.Error != null)
+                        {
+                            <div class="alert alert-danger py-2 small">@ViewBag.Error</div>
+                        }
+
+                        <button type="submit" class="btn btn-primary w-100 fw-bold">УВІЙТИ</button>
+                    }
+                </div>
+                <div class="card-footer text-center bg-white border-0">
+                    <p class="small text-muted">Немає аккаунту? <a href="@Url.Action("Register", "Account")">Зареєструватися</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

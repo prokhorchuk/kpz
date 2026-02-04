@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="a79b679012ac4fd092ef07d62df46125" Name="Diagram1">
+        <EntityTypeShape EntityType="FootballChampionshipsModel.Championship" Width="1.5" PointX="0.75" PointY="6.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="FootballChampionshipsModel.Match" Width="1.5" PointX="5.25" PointY="10.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="FootballChampionshipsModel.MatchEvent" Width="1.5" PointX="7.5" PointY="15" IsExpanded="true" />
+        <EntityTypeShape EntityType="FootballChampionshipsModel.Player" Width="1.5" PointX="5.25" PointY="15.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="FootballChampionshipsModel.Referee" Width="1.5" PointX="3" PointY="9.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="FootballChampionshipsModel.Stadium" Width="1.5" PointX="3" PointY="6.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="FootballChampionshipsModel.Standing" Width="1.5" PointX="8.25" PointY="10.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="FootballChampionshipsModel.sysdiagrams" Width="1.5" PointX="0.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="FootballChampionshipsModel.Team" Width="1.5" PointX="3" PointY="15.125" IsExpanded="true" />
+        <AssociationConnector Association="FootballChampionshipsModel.FK_Match_Champ" ManuallyRouted="false" />
+        <AssociationConnector Association="FootballChampionshipsModel.FK_Standing_Champ" ManuallyRouted="false" />
+        <AssociationConnector Association="FootballChampionshipsModel.FK_Team_Champ" ManuallyRouted="false" />
+        <AssociationConnector Association="FootballChampionshipsModel.FK_Event_Match" ManuallyRouted="false" />
+        <AssociationConnector Association="FootballChampionshipsModel.FK_Match_AwayTeam" ManuallyRouted="false" />
+        <AssociationConnector Association="FootballChampionshipsModel.FK_Match_HomeTeam" ManuallyRouted="false" />
+        <AssociationConnector Association="FootballChampionshipsModel.FK_Match_Referee" ManuallyRouted="false" />
+        <AssociationConnector Association="FootballChampionshipsModel.FK_Match_Stadium" ManuallyRouted="false" />
+        <AssociationConnector Association="FootballChampionshipsModel.FK_Event_Player" ManuallyRouted="false" />
+        <AssociationConnector Association="FootballChampionshipsModel.FK_Player_Team" ManuallyRouted="false" />
+        <AssociationConnector Association="FootballChampionshipsModel.FK_Standing_Team" ManuallyRouted="false" />
+        <EntityTypeShape EntityType="FootballChampionshipsModel.User" Width="1.5" PointX="3.375" PointY="0.75" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

@@ -1,0 +1,48 @@
+﻿@model FootballManager.Web.Models.MatchEvent
+
+@{
+    ViewBag.Title = "Редагувати гол";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow border-0">
+                <div class="card-header bg-warning text-dark py-3">
+                    <h4 class="mb-0 text-center">📝 Редагування події матчу</h4>
+                </div>
+                <div class="card-body p-4">
+                    @using (Html.BeginForm())
+                    {
+                        @Html.AntiForgeryToken()
+
+                        @* Приховані ідентифікатори, щоб не втратити зв'язок із записом *@
+                        @Html.HiddenFor(model => model.Event_ID)
+                        @Html.HiddenFor(model => model.Match_ID)
+
+                        <div class="mb-4">
+                            <label class="form-label fw-bold">Автор гола</label>
+                            @Html.DropDownList("Player_ID", null, htmlAttributes: new { @class = "form-select border-primary" })
+                            @Html.ValidationMessageFor(model => model.Player_ID, "", new { @class = "text-danger" })
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label fw-bold">Хвилина матчу</label>
+                            @Html.EditorFor(model => model.Minute, new { htmlAttributes = new { @class = "form-control", type = "number", min = "1", max = "125" } })
+                            @Html.ValidationMessageFor(model => model.Minute, "", new { @class = "text-danger" })
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-warning fw-bold text-uppercase">Зберегти зміни</button>
+                            <a href="@Url.Action("MatchDetails", new { id = Model.Match_ID })" class="btn btn-outline-secondary">Скасувати</a>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}

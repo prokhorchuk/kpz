@@ -1,0 +1,48 @@
+﻿@model FootballManager.Web.Models.Championship
+@{ ViewBag.Title = "Редагування"; }
+
+<div class="container mt-4">
+    <div class="card shadow border-0">
+        <div class="card-header bg-primary text-white">
+            <h4 class="mb-0">⚙️ Налаштування чемпіонату: @Model.Name</h4>
+        </div>
+        <div class="card-body">
+            @using (Html.BeginForm())
+            {
+                @Html.AntiForgeryToken()
+                @Html.HiddenFor(model => model.Champ_ID)
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="fw-bold">Назва</label>
+                        @Html.TextBoxFor(m => m.Name, new { @class = "form-control" })
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="fw-bold">Країна</label>
+                        @Html.TextBoxFor(m => m.Country, new { @class = "form-control" })
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <label class="fw-bold">Сезон</label>
+                        @Html.TextBoxFor(m => m.Season, new { @class = "form-control", placeholder = "напр. 2025/2026" })
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label class="fw-bold">Дата початку</label>
+                        @Html.TextBoxFor(m => m.StartDate, "{0:yyyy-MM-dd}", new { @class = "form-control", type = "date" })
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label class="fw-bold">Дата завершення (опціонально)</label>
+                        @Html.TextBoxFor(m => m.EndDate, "{0:yyyy-MM-dd}", new { @class = "form-control", type = "date" })
+                    </div>
+                </div>
+
+                <div class="mt-3">
+                    <button type="submit" class="btn btn-success px-4">Зберегти</button>
+                    <a href="@Url.Action("Index", "Home")" class="btn btn-outline-secondary">Скасувати</a>
+                </div>
+            }
+        </div>
+    </div>
+</div>

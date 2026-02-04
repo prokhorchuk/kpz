@@ -1,0 +1,20 @@
+# Visual Studio
+.vs/
+[Bb]in/
+[Oo]bj/
+*.suo
+*.user
+*.sln.docstates
+
+# NuGet Packages
+packages/
+*.nuget.props
+*.nuget.targets
+
+# SQL Server (App_Data)
+App_Data/*.mdf
+App_Data/*.ldf
+
+# User-specific files
+*.csproj.user
+*.userosscache

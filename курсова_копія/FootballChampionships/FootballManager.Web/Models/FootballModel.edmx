@@ -1,0 +1,1066 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="FootballChampionshipsModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="Championship">
+          <Key>
+            <PropertyRef Name="Champ_ID" />
+          </Key>
+          <Property Name="Champ_ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Name" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="Country" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="Season" Type="nvarchar" MaxLength="20" Nullable="false" />
+          <Property Name="StartDate" Type="date" Nullable="false" />
+          <Property Name="EndDate" Type="date" />
+        </EntityType>
+        <EntityType Name="Match">
+          <Key>
+            <PropertyRef Name="Match_ID" />
+          </Key>
+          <Property Name="Match_ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Champ_ID" Type="int" Nullable="false" />
+          <Property Name="Round" Type="int" Nullable="false" />
+          <Property Name="MatchDate" Type="datetime" Nullable="false" />
+          <Property Name="Stadium_ID" Type="int" Nullable="false" />
+          <Property Name="Referee_ID" Type="int" Nullable="false" />
+          <Property Name="HomeTeam_ID" Type="int" Nullable="false" />
+          <Property Name="AwayTeam_ID" Type="int" Nullable="false" />
+          <Property Name="HomeScore" Type="int" />
+          <Property Name="AwayScore" Type="int" />
+          <Property Name="IsFinished" Type="bit" Nullable="false" />
+        </EntityType>
+        <EntityType Name="MatchEvent">
+          <Key>
+            <PropertyRef Name="Event_ID" />
+          </Key>
+          <Property Name="Event_ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Match_ID" Type="int" Nullable="false" />
+          <Property Name="EventType" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Minute" Type="int" Nullable="false" />
+          <Property Name="Player_ID" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Player">
+          <Key>
+            <PropertyRef Name="Player_ID" />
+          </Key>
+          <Property Name="Player_ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Name" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="Surname" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="DateOfBirth" Type="date" Nullable="false" />
+          <Property Name="Position" Type="nvarchar" MaxLength="50" />
+          <Property Name="Team_ID" Type="int" Nullable="false" />
+          <Property Name="ShirtNumber" Type="int" />
+          <Property Name="Nationality" Type="nvarchar" MaxLength="100" />
+          <Property Name="Goals" Type="int" />
+        </EntityType>
+        <EntityType Name="Referee">
+          <Key>
+            <PropertyRef Name="Referee_ID" />
+          </Key>
+          <Property Name="Referee_ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Name" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="Surname" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="Country" Type="nvarchar" MaxLength="100" />
+        </EntityType>
+        <EntityType Name="Stadium">
+          <Key>
+            <PropertyRef Name="Stadium_ID" />
+          </Key>
+          <Property Name="Stadium_ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Name" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="City" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="Capacity" Type="int" Nullable="false" />
+          <Property Name="Address" Type="nvarchar" MaxLength="255" />
+        </EntityType>
+        <EntityType Name="Standing">
+          <Key>
+            <PropertyRef Name="Standing_ID" />
+          </Key>
+          <Property Name="Standing_ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Champ_ID" Type="int" Nullable="false" />
+          <Property Name="Team_ID" Type="int" Nullable="false" />
+          <Property Name="Played" Type="int" />
+          <Property Name="Wins" Type="int" />
+          <Property Name="Draws" Type="int" />
+          <Property Name="Losses" Type="int" />
+          <Property Name="GoalsFor" Type="int" />
+          <Property Name="GoalsAgainst" Type="int" />
+          <Property Name="GoalDifference" Type="int" StoreGeneratedPattern="Computed" />
+          <Property Name="Points" Type="int" />
+        </EntityType>
+        <EntityType Name="sysdiagrams">
+          <Key>
+            <PropertyRef Name="diagram_id" />
+          </Key>
+          <Property Name="name" Type="nvarchar" MaxLength="128" Nullable="false" />
+          <Property Name="principal_id" Type="int" Nullable="false" />
+          <Property Name="diagram_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="version" Type="int" />
+          <Property Name="definition" Type="varbinary(max)" />
+        </EntityType>
+        <EntityType Name="Team">
+          <Key>
+            <PropertyRef Name="Team_ID" />
+          </Key>
+          <Property Name="Team_ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Name" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="City" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="Champ_ID" Type="int" Nullable="false" />
+          <Property Name="FoundedYear" Type="int" />
+          <Property Name="ShortName" Type="nvarchar" MaxLength="10" Nullable="false" />
+        </EntityType>
+        <EntityType Name="User">
+          <Key>
+            <PropertyRef Name="User_ID" />
+          </Key>
+          <Property Name="User_ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Login" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Password" Type="nvarchar" MaxLength="255" Nullable="false" />
+          <Property Name="Email" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="Role" Type="nvarchar" MaxLength="20" Nullable="false" />
+        </EntityType>
+        <Association Name="FK_Event_Match">
+          <End Role="Match" Type="Self.Match" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="MatchEvent" Type="Self.MatchEvent" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Match">
+              <PropertyRef Name="Match_ID" />
+            </Principal>
+            <Dependent Role="MatchEvent">
+              <PropertyRef Name="Match_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Event_Player">
+          <End Role="Player" Type="Self.Player" Multiplicity="1" />
+          <End Role="MatchEvent" Type="Self.MatchEvent" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Player">
+              <PropertyRef Name="Player_ID" />
+            </Principal>
+            <Dependent Role="MatchEvent">
+              <PropertyRef Name="Player_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Match_AwayTeam">
+          <End Role="Team" Type="Self.Team" Multiplicity="1" />
+          <End Role="Match" Type="Self.Match" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Team">
+              <PropertyRef Name="Team_ID" />
+            </Principal>
+            <Dependent Role="Match">
+              <PropertyRef Name="AwayTeam_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Match_Champ">
+          <End Role="Championship" Type="Self.Championship" Multiplicity="1" />
+          <End Role="Match" Type="Self.Match" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Championship">
+              <PropertyRef Name="Champ_ID" />
+            </Principal>
+            <Dependent Role="Match">
+              <PropertyRef Name="Champ_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Match_HomeTeam">
+          <End Role="Team" Type="Self.Team" Multiplicity="1" />
+          <End Role="Match" Type="Self.Match" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Team">
+              <PropertyRef Name="Team_ID" />
+            </Principal>
+            <Dependent Role="Match">
+              <PropertyRef Name="HomeTeam_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Match_Referee">
+          <End Role="Referee" Type="Self.Referee" Multiplicity="1" />
+          <End Role="Match" Type="Self.Match" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Referee">
+              <PropertyRef Name="Referee_ID" />
+            </Principal>
+            <Dependent Role="Match">
+              <PropertyRef Name="Referee_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Match_Stadium">
+          <End Role="Stadium" Type="Self.Stadium" Multiplicity="1" />
+          <End Role="Match" Type="Self.Match" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Stadium">
+              <PropertyRef Name="Stadium_ID" />
+            </Principal>
+            <Dependent Role="Match">
+              <PropertyRef Name="Stadium_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Player_Team">
+          <End Role="Team" Type="Self.Team" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="Player" Type="Self.Player" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Team">
+              <PropertyRef Name="Team_ID" />
+            </Principal>
+            <Dependent Role="Player">
+              <PropertyRef Name="Team_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Standing_Champ">
+          <End Role="Championship" Type="Self.Championship" Multiplicity="1" />
+          <End Role="Standing" Type="Self.Standing" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Championship">
+              <PropertyRef Name="Champ_ID" />
+            </Principal>
+            <Dependent Role="Standing">
+              <PropertyRef Name="Champ_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Standing_Team">
+          <End Role="Team" Type="Self.Team" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="Standing" Type="Self.Standing" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Team">
+              <PropertyRef Name="Team_ID" />
+            </Principal>
+            <Dependent Role="Standing">
+              <PropertyRef Name="Team_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Team_Champ">
+          <End Role="Championship" Type="Self.Championship" Multiplicity="1" />
+          <End Role="Team" Type="Self.Team" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Championship">
+              <PropertyRef Name="Champ_ID" />
+            </Principal>
+            <Dependent Role="Team">
+              <PropertyRef Name="Champ_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Function Name="fn_diagramobjects" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="true" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" ReturnType="int" />
+        <Function Name="GetPlayersByNationality" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="Nationality" Type="nvarchar" Mode="In" />
+        </Function>
+        <Function Name="GetPlayersByPosition" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="PositionName" Type="nvarchar" Mode="In" />
+        </Function>
+        <Function Name="GetPlayersByTeamName" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="TeamName" Type="nvarchar" Mode="In" />
+        </Function>
+        <Function Name="GetTopScorers" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
+        <Function Name="GetTopScorersByChampionship" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="ChampName" Type="nvarchar" Mode="In" />
+        </Function>
+        <Function Name="RefreshStandings" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="ChampID" Type="int" Mode="In" />
+        </Function>
+        <Function Name="sp_alterdiagram" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="diagramname" Type="nvarchar" Mode="In" />
+          <Parameter Name="owner_id" Type="int" Mode="In" />
+          <Parameter Name="version" Type="int" Mode="In" />
+          <Parameter Name="definition" Type="varbinary(max)" Mode="In" />
+        </Function>
+        <Function Name="sp_creatediagram" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="diagramname" Type="nvarchar" Mode="In" />
+          <Parameter Name="owner_id" Type="int" Mode="In" />
+          <Parameter Name="version" Type="int" Mode="In" />
+          <Parameter Name="definition" Type="varbinary(max)" Mode="In" />
+        </Function>
+        <Function Name="sp_dropdiagram" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="diagramname" Type="nvarchar" Mode="In" />
+          <Parameter Name="owner_id" Type="int" Mode="In" />
+        </Function>
+        <Function Name="sp_helpdiagramdefinition" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="diagramname" Type="nvarchar" Mode="In" />
+          <Parameter Name="owner_id" Type="int" Mode="In" />
+        </Function>
+        <Function Name="sp_helpdiagrams" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="diagramname" Type="nvarchar" Mode="In" />
+          <Parameter Name="owner_id" Type="int" Mode="In" />
+        </Function>
+        <Function Name="sp_renamediagram" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="diagramname" Type="nvarchar" Mode="In" />
+          <Parameter Name="owner_id" Type="int" Mode="In" />
+          <Parameter Name="new_diagramname" Type="nvarchar" Mode="In" />
+        </Function>
+        <Function Name="sp_upgraddiagrams" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
+        <EntityContainer Name="FootballChampionshipsModelStoreContainer">
+          <EntitySet Name="Championship" EntityType="Self.Championship" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Match" EntityType="Self.Match" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="MatchEvent" EntityType="Self.MatchEvent" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Player" EntityType="Self.Player" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Referee" EntityType="Self.Referee" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Stadium" EntityType="Self.Stadium" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Standing" EntityType="Self.Standing" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="sysdiagrams" EntityType="Self.sysdiagrams" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Team" EntityType="Self.Team" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="User" EntityType="Self.User" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK_Event_Match" Association="Self.FK_Event_Match">
+            <End Role="Match" EntitySet="Match" />
+            <End Role="MatchEvent" EntitySet="MatchEvent" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Event_Player" Association="Self.FK_Event_Player">
+            <End Role="Player" EntitySet="Player" />
+            <End Role="MatchEvent" EntitySet="MatchEvent" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Match_AwayTeam" Association="Self.FK_Match_AwayTeam">
+            <End Role="Team" EntitySet="Team" />
+            <End Role="Match" EntitySet="Match" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Match_Champ" Association="Self.FK_Match_Champ">
+            <End Role="Championship" EntitySet="Championship" />
+            <End Role="Match" EntitySet="Match" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Match_HomeTeam" Association="Self.FK_Match_HomeTeam">
+            <End Role="Team" EntitySet="Team" />
+            <End Role="Match" EntitySet="Match" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Match_Referee" Association="Self.FK_Match_Referee">
+            <End Role="Referee" EntitySet="Referee" />
+            <End Role="Match" EntitySet="Match" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Match_Stadium" Association="Self.FK_Match_Stadium">
+            <End Role="Stadium" EntitySet="Stadium" />
+            <End Role="Match" EntitySet="Match" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Player_Team" Association="Self.FK_Player_Team">
+            <End Role="Team" EntitySet="Team" />
+            <End Role="Player" EntitySet="Player" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Standing_Champ" Association="Self.FK_Standing_Champ">
+            <End Role="Championship" EntitySet="Championship" />
+            <End Role="Standing" EntitySet="Standing" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Standing_Team" Association="Self.FK_Standing_Team">
+            <End Role="Team" EntitySet="Team" />
+            <End Role="Standing" EntitySet="Standing" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Team_Champ" Association="Self.FK_Team_Champ">
+            <End Role="Championship" EntitySet="Championship" />
+            <End Role="Team" EntitySet="Team" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="FootballChampionshipsModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="Championship">
+          <Key>
+            <PropertyRef Name="Champ_ID" />
+          </Key>
+          <Property Name="Champ_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Name" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Country" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Season" Type="String" MaxLength="20" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="StartDate" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="EndDate" Type="DateTime" Precision="0" />
+          <NavigationProperty Name="Match" Relationship="Self.FK_Match_Champ" FromRole="Championship" ToRole="Match" />
+          <NavigationProperty Name="Standing" Relationship="Self.FK_Standing_Champ" FromRole="Championship" ToRole="Standing" />
+          <NavigationProperty Name="Team" Relationship="Self.FK_Team_Champ" FromRole="Championship" ToRole="Team" />
+        </EntityType>
+        <EntityType Name="Match">
+          <Key>
+            <PropertyRef Name="Match_ID" />
+          </Key>
+          <Property Name="Match_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Champ_ID" Type="Int32" Nullable="false" />
+          <Property Name="Round" Type="Int32" Nullable="false" />
+          <Property Name="MatchDate" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="Stadium_ID" Type="Int32" Nullable="false" />
+          <Property Name="Referee_ID" Type="Int32" Nullable="false" />
+          <Property Name="HomeTeam_ID" Type="Int32" Nullable="false" />
+          <Property Name="AwayTeam_ID" Type="Int32" Nullable="false" />
+          <Property Name="HomeScore" Type="Int32" />
+          <Property Name="AwayScore" Type="Int32" />
+          <NavigationProperty Name="Championship" Relationship="Self.FK_Match_Champ" FromRole="Match" ToRole="Championship" />
+          <NavigationProperty Name="MatchEvent" Relationship="Self.FK_Event_Match" FromRole="Match" ToRole="MatchEvent" />
+          <NavigationProperty Name="Team" Relationship="Self.FK_Match_AwayTeam" FromRole="Match" ToRole="Team" />
+          <NavigationProperty Name="Team1" Relationship="Self.FK_Match_HomeTeam" FromRole="Match" ToRole="Team" />
+          <NavigationProperty Name="Referee" Relationship="Self.FK_Match_Referee" FromRole="Match" ToRole="Referee" />
+          <NavigationProperty Name="Stadium" Relationship="Self.FK_Match_Stadium" FromRole="Match" ToRole="Stadium" />
+          <Property Name="IsFinished" Type="Boolean" Nullable="false" />
+        </EntityType>
+        <EntityType Name="MatchEvent">
+          <Key>
+            <PropertyRef Name="Event_ID" />
+          </Key>
+          <Property Name="Event_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Match_ID" Type="Int32" Nullable="false" />
+          <Property Name="EventType" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Minute" Type="Int32" Nullable="false" />
+          <Property Name="Player_ID" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="Match" Relationship="Self.FK_Event_Match" FromRole="MatchEvent" ToRole="Match" />
+          <NavigationProperty Name="Player" Relationship="Self.FK_Event_Player" FromRole="MatchEvent" ToRole="Player" />
+        </EntityType>
+        <EntityType Name="Player">
+          <Key>
+            <PropertyRef Name="Player_ID" />
+          </Key>
+          <Property Name="Player_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Name" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Surname" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="DateOfBirth" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="Position" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Team_ID" Type="Int32" Nullable="false" />
+          <Property Name="ShirtNumber" Type="Int32" />
+          <Property Name="Nationality" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="Goals" Type="Int32" />
+          <NavigationProperty Name="MatchEvent" Relationship="Self.FK_Event_Player" FromRole="Player" ToRole="MatchEvent" />
+          <NavigationProperty Name="Team" Relationship="Self.FK_Player_Team" FromRole="Player" ToRole="Team" />
+        </EntityType>
+        <EntityType Name="Referee">
+          <Key>
+            <PropertyRef Name="Referee_ID" />
+          </Key>
+          <Property Name="Referee_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Name" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Surname" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Country" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Match" Relationship="Self.FK_Match_Referee" FromRole="Referee" ToRole="Match" />
+        </EntityType>
+        <EntityType Name="Stadium">
+          <Key>
+            <PropertyRef Name="Stadium_ID" />
+          </Key>
+          <Property Name="Stadium_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Name" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="City" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Capacity" Type="Int32" Nullable="false" />
+          <Property Name="Address" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Match" Relationship="Self.FK_Match_Stadium" FromRole="Stadium" ToRole="Match" />
+        </EntityType>
+        <EntityType Name="Standing">
+          <Key>
+            <PropertyRef Name="Standing_ID" />
+          </Key>
+          <Property Name="Standing_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Champ_ID" Type="Int32" Nullable="false" />
+          <Property Name="Team_ID" Type="Int32" Nullable="false" />
+          <Property Name="Played" Type="Int32" />
+          <Property Name="Wins" Type="Int32" />
+          <Property Name="Draws" Type="Int32" />
+          <Property Name="Losses" Type="Int32" />
+          <Property Name="GoalsFor" Type="Int32" />
+          <Property Name="GoalsAgainst" Type="Int32" />
+          <Property Name="GoalDifference" Type="Int32" annotation:StoreGeneratedPattern="Computed" />
+          <Property Name="Points" Type="Int32" />
+          <NavigationProperty Name="Championship" Relationship="Self.FK_Standing_Champ" FromRole="Standing" ToRole="Championship" />
+          <NavigationProperty Name="Team" Relationship="Self.FK_Standing_Team" FromRole="Standing" ToRole="Team" />
+        </EntityType>
+        <EntityType Name="sysdiagrams">
+          <Key>
+            <PropertyRef Name="diagram_id" />
+          </Key>
+          <Property Name="name" Type="String" MaxLength="128" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="principal_id" Type="Int32" Nullable="false" />
+          <Property Name="diagram_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="version" Type="Int32" />
+          <Property Name="definition" Type="Binary" MaxLength="Max" FixedLength="false" />
+        </EntityType>
+        <EntityType Name="Team">
+          <Key>
+            <PropertyRef Name="Team_ID" />
+          </Key>
+          <Property Name="Team_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Name" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="City" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Champ_ID" Type="Int32" Nullable="false" />
+          <Property Name="FoundedYear" Type="Int32" />
+          <Property Name="ShortName" Type="String" MaxLength="10" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="Championship" Relationship="Self.FK_Team_Champ" FromRole="Team" ToRole="Championship" />
+          <NavigationProperty Name="Match" Relationship="Self.FK_Match_AwayTeam" FromRole="Team" ToRole="Match" />
+          <NavigationProperty Name="Match1" Relationship="Self.FK_Match_HomeTeam" FromRole="Team" ToRole="Match" />
+          <NavigationProperty Name="Player" Relationship="Self.FK_Player_Team" FromRole="Team" ToRole="Player" />
+          <NavigationProperty Name="Standing" Relationship="Self.FK_Standing_Team" FromRole="Team" ToRole="Standing" />
+        </EntityType>
+        <Association Name="FK_Match_Champ">
+          <End Role="Championship" Type="Self.Championship" Multiplicity="1" />
+          <End Role="Match" Type="Self.Match" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Championship">
+              <PropertyRef Name="Champ_ID" />
+            </Principal>
+            <Dependent Role="Match">
+              <PropertyRef Name="Champ_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Standing_Champ">
+          <End Role="Championship" Type="Self.Championship" Multiplicity="1" />
+          <End Role="Standing" Type="Self.Standing" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Championship">
+              <PropertyRef Name="Champ_ID" />
+            </Principal>
+            <Dependent Role="Standing">
+              <PropertyRef Name="Champ_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Team_Champ">
+          <End Role="Championship" Type="Self.Championship" Multiplicity="1" />
+          <End Role="Team" Type="Self.Team" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Championship">
+              <PropertyRef Name="Champ_ID" />
+            </Principal>
+            <Dependent Role="Team">
+              <PropertyRef Name="Champ_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Event_Match">
+          <End Role="Match" Type="Self.Match" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="MatchEvent" Type="Self.MatchEvent" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Match">
+              <PropertyRef Name="Match_ID" />
+            </Principal>
+            <Dependent Role="MatchEvent">
+              <PropertyRef Name="Match_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Match_AwayTeam">
+          <End Role="Team" Type="Self.Team" Multiplicity="1" />
+          <End Role="Match" Type="Self.Match" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Team">
+              <PropertyRef Name="Team_ID" />
+            </Principal>
+            <Dependent Role="Match">
+              <PropertyRef Name="AwayTeam_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Match_HomeTeam">
+          <End Role="Team" Type="Self.Team" Multiplicity="1" />
+          <End Role="Match" Type="Self.Match" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Team">
+              <PropertyRef Name="Team_ID" />
+            </Principal>
+            <Dependent Role="Match">
+              <PropertyRef Name="HomeTeam_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Match_Referee">
+          <End Role="Referee" Type="Self.Referee" Multiplicity="1" />
+          <End Role="Match" Type="Self.Match" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Referee">
+              <PropertyRef Name="Referee_ID" />
+            </Principal>
+            <Dependent Role="Match">
+              <PropertyRef Name="Referee_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Match_Stadium">
+          <End Role="Stadium" Type="Self.Stadium" Multiplicity="1" />
+          <End Role="Match" Type="Self.Match" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Stadium">
+              <PropertyRef Name="Stadium_ID" />
+            </Principal>
+            <Dependent Role="Match">
+              <PropertyRef Name="Stadium_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Event_Player">
+          <End Role="Player" Type="Self.Player" Multiplicity="1" />
+          <End Role="MatchEvent" Type="Self.MatchEvent" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Player">
+              <PropertyRef Name="Player_ID" />
+            </Principal>
+            <Dependent Role="MatchEvent">
+              <PropertyRef Name="Player_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Player_Team">
+          <End Role="Team" Type="Self.Team" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="Player" Type="Self.Player" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Team">
+              <PropertyRef Name="Team_ID" />
+            </Principal>
+            <Dependent Role="Player">
+              <PropertyRef Name="Team_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Standing_Team">
+          <End Role="Team" Type="Self.Team" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="Standing" Type="Self.Standing" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Team">
+              <PropertyRef Name="Team_ID" />
+            </Principal>
+            <Dependent Role="Standing">
+              <PropertyRef Name="Team_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="FootballChampionshipsEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="Championship" EntityType="Self.Championship" />
+          <EntitySet Name="Match" EntityType="Self.Match" />
+          <EntitySet Name="MatchEvent" EntityType="Self.MatchEvent" />
+          <EntitySet Name="Player" EntityType="Self.Player" />
+          <EntitySet Name="Referee" EntityType="Self.Referee" />
+          <EntitySet Name="Stadium" EntityType="Self.Stadium" />
+          <EntitySet Name="Standing" EntityType="Self.Standing" />
+          <EntitySet Name="sysdiagrams" EntityType="Self.sysdiagrams" />
+          <EntitySet Name="Team" EntityType="Self.Team" />
+          <AssociationSet Name="FK_Match_Champ" Association="Self.FK_Match_Champ">
+            <End Role="Championship" EntitySet="Championship" />
+            <End Role="Match" EntitySet="Match" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Standing_Champ" Association="Self.FK_Standing_Champ">
+            <End Role="Championship" EntitySet="Championship" />
+            <End Role="Standing" EntitySet="Standing" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Team_Champ" Association="Self.FK_Team_Champ">
+            <End Role="Championship" EntitySet="Championship" />
+            <End Role="Team" EntitySet="Team" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Event_Match" Association="Self.FK_Event_Match">
+            <End Role="Match" EntitySet="Match" />
+            <End Role="MatchEvent" EntitySet="MatchEvent" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Match_AwayTeam" Association="Self.FK_Match_AwayTeam">
+            <End Role="Team" EntitySet="Team" />
+            <End Role="Match" EntitySet="Match" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Match_HomeTeam" Association="Self.FK_Match_HomeTeam">
+            <End Role="Team" EntitySet="Team" />
+            <End Role="Match" EntitySet="Match" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Match_Referee" Association="Self.FK_Match_Referee">
+            <End Role="Referee" EntitySet="Referee" />
+            <End Role="Match" EntitySet="Match" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Match_Stadium" Association="Self.FK_Match_Stadium">
+            <End Role="Stadium" EntitySet="Stadium" />
+            <End Role="Match" EntitySet="Match" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Event_Player" Association="Self.FK_Event_Player">
+            <End Role="Player" EntitySet="Player" />
+            <End Role="MatchEvent" EntitySet="MatchEvent" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Player_Team" Association="Self.FK_Player_Team">
+            <End Role="Team" EntitySet="Team" />
+            <End Role="Player" EntitySet="Player" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Standing_Team" Association="Self.FK_Standing_Team">
+            <End Role="Team" EntitySet="Team" />
+            <End Role="Standing" EntitySet="Standing" />
+          </AssociationSet>
+          <FunctionImport Name="GetPlayersByNationality" ReturnType="Collection(FootballChampionshipsModel.GetPlayersByNationality_Result)">
+          <Parameter Name="Nationality" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="GetPlayersByPosition" ReturnType="Collection(FootballChampionshipsModel.GetPlayersByPosition_Result)">
+          <Parameter Name="PositionName" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="GetPlayersByTeamName" ReturnType="Collection(FootballChampionshipsModel.GetPlayersByTeamName_Result)">
+          <Parameter Name="TeamName" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="GetTopScorers" ReturnType="Collection(FootballChampionshipsModel.GetTopScorers_Result)" />
+          <FunctionImport Name="GetTopScorersByChampionship" ReturnType="Collection(FootballChampionshipsModel.GetTopScorersByChampionship_Result)">
+          <Parameter Name="ChampName" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="sp_alterdiagram">
+            <Parameter Name="diagramname" Mode="In" Type="String" />
+            <Parameter Name="owner_id" Mode="In" Type="Int32" />
+            <Parameter Name="version" Mode="In" Type="Int32" />
+            <Parameter Name="definition" Mode="In" Type="Binary" />
+          </FunctionImport>
+          <FunctionImport Name="sp_creatediagram">
+            <Parameter Name="diagramname" Mode="In" Type="String" />
+            <Parameter Name="owner_id" Mode="In" Type="Int32" />
+            <Parameter Name="version" Mode="In" Type="Int32" />
+            <Parameter Name="definition" Mode="In" Type="Binary" />
+          </FunctionImport>
+          <FunctionImport Name="sp_dropdiagram">
+            <Parameter Name="diagramname" Mode="In" Type="String" />
+            <Parameter Name="owner_id" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="sp_helpdiagramdefinition" ReturnType="Collection(FootballChampionshipsModel.sp_helpdiagramdefinition_Result)">
+            <Parameter Name="diagramname" Mode="In" Type="String" />
+            <Parameter Name="owner_id" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="sp_helpdiagrams" ReturnType="Collection(FootballChampionshipsModel.sp_helpdiagrams_Result)">
+            <Parameter Name="diagramname" Mode="In" Type="String" />
+            <Parameter Name="owner_id" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="sp_renamediagram">
+            <Parameter Name="diagramname" Mode="In" Type="String" />
+            <Parameter Name="owner_id" Mode="In" Type="Int32" />
+            <Parameter Name="new_diagramname" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="sp_upgraddiagrams" />
+          <FunctionImport Name="RefreshStandings" ReturnType="Collection(FootballChampionshipsModel.RefreshStandings_Result)">
+          <Parameter Name="ChampID" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <EntitySet Name="User" EntityType="FootballChampionshipsModel.User" />
+        </EntityContainer>
+        <ComplexType Name="GetPlayersByNationality_Result">
+          <Property Type="String" Name="Ім_я" Nullable="false" MaxLength="100" />
+          <Property Type="String" Name="Прізвище" Nullable="false" MaxLength="100" />
+          <Property Type="String" Name="Клуб" Nullable="false" MaxLength="100" />
+          <Property Type="String" Name="Позиція" Nullable="true" MaxLength="50" />
+          <Property Type="Int32" Name="C_" Nullable="true" />
+          <Property Type="Int32" Name="Голи" Nullable="true" />
+        </ComplexType>
+        <ComplexType Name="GetPlayersByPosition_Result">
+          <Property Type="String" Name="Ім_я" Nullable="false" MaxLength="100" />
+          <Property Type="String" Name="Прізвище" Nullable="false" MaxLength="100" />
+          <Property Type="String" Name="Клуб" Nullable="false" MaxLength="100" />
+          <Property Type="Int32" Name="C_" Nullable="true" />
+          <Property Type="String" Name="Громадянство" Nullable="true" MaxLength="100" />
+          <Property Type="Int32" Name="Голи" Nullable="true" />
+        </ComplexType>
+        <ComplexType Name="GetPlayersByTeamName_Result">
+          <Property Type="Int32" Name="C_" Nullable="true" />
+          <Property Type="String" Name="Ім_я" Nullable="false" MaxLength="100" />
+          <Property Type="String" Name="Прізвище" Nullable="false" MaxLength="100" />
+          <Property Type="String" Name="Позиція" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="Громадянство" Nullable="true" MaxLength="100" />
+          <Property Type="String" Name="Клуб" Nullable="false" MaxLength="100" />
+          <Property Type="Int32" Name="Голи" Nullable="true" />
+        </ComplexType>
+        <ComplexType Name="GetTopScorers_Result">
+          <Property Type="String" Name="Ім_я" Nullable="false" MaxLength="100" />
+          <Property Type="String" Name="Прізвище" Nullable="false" MaxLength="100" />
+          <Property Type="String" Name="Клуб" Nullable="false" MaxLength="100" />
+          <Property Type="String" Name="Позиція" Nullable="true" MaxLength="50" />
+          <Property Type="Int32" Name="Забиті_м_ячі" Nullable="true" />
+        </ComplexType>
+        <ComplexType Name="GetTopScorersByChampionship_Result">
+          <Property Type="String" Name="Ім_я" Nullable="false" MaxLength="100" />
+          <Property Type="String" Name="Прізвище" Nullable="false" MaxLength="100" />
+          <Property Type="String" Name="Клуб" Nullable="false" MaxLength="100" />
+          <Property Type="String" Name="Чемпіонат" Nullable="false" MaxLength="100" />
+          <Property Type="Int32" Name="Голи" Nullable="true" />
+        </ComplexType>
+        <ComplexType Name="sp_helpdiagramdefinition_Result">
+          <Property Type="Int32" Name="version" Nullable="true" />
+          <Property Type="Binary" Name="definition" Nullable="true" />
+        </ComplexType>
+        <ComplexType Name="sp_helpdiagrams_Result">
+          <Property Type="String" Name="Database" Nullable="true" MaxLength="128" />
+          <Property Type="String" Name="Name" Nullable="false" MaxLength="128" />
+          <Property Type="Int32" Name="ID" Nullable="false" />
+          <Property Type="String" Name="Owner" Nullable="true" MaxLength="128" />
+          <Property Type="Int32" Name="OwnerID" Nullable="false" />
+        </ComplexType>
+        <ComplexType Name="RefreshStandings_Result">
+          <Property Type="Int64" Name="Місце" Nullable="true" />
+          <Property Type="String" Name="Команда" Nullable="false" MaxLength="100" />
+          <Property Type="Int32" Name="І" Nullable="true" />
+          <Property Type="Int32" Name="В" Nullable="true" />
+          <Property Type="Int32" Name="Н" Nullable="true" />
+          <Property Type="Int32" Name="П" Nullable="true" />
+          <Property Type="Int32" Name="ЗМ" Nullable="true" />
+          <Property Type="Int32" Name="ПМ" Nullable="true" />
+          <Property Type="Int32" Name="РМ" Nullable="true" />
+          <Property Type="Int32" Name="Очки" Nullable="true" />
+        </ComplexType>
+        <EntityType Name="User">
+          <Key>
+            <PropertyRef Name="User_ID" />
+          </Key>
+          <Property Name="User_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Login" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Password" Type="String" Nullable="false" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="Email" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="Role" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="true" />
+        </EntityType>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="FootballChampionshipsModelStoreContainer" CdmEntityContainer="FootballChampionshipsEntities">
+          <EntitySetMapping Name="Championship">
+            <EntityTypeMapping TypeName="FootballChampionshipsModel.Championship">
+              <MappingFragment StoreEntitySet="Championship">
+                <ScalarProperty Name="Champ_ID" ColumnName="Champ_ID" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="Country" ColumnName="Country" />
+                <ScalarProperty Name="Season" ColumnName="Season" />
+                <ScalarProperty Name="StartDate" ColumnName="StartDate" />
+                <ScalarProperty Name="EndDate" ColumnName="EndDate" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Match">
+            <EntityTypeMapping TypeName="FootballChampionshipsModel.Match">
+              <MappingFragment StoreEntitySet="Match">
+                <ScalarProperty Name="IsFinished" ColumnName="IsFinished" />
+                <ScalarProperty Name="Match_ID" ColumnName="Match_ID" />
+                <ScalarProperty Name="Champ_ID" ColumnName="Champ_ID" />
+                <ScalarProperty Name="Round" ColumnName="Round" />
+                <ScalarProperty Name="MatchDate" ColumnName="MatchDate" />
+                <ScalarProperty Name="Stadium_ID" ColumnName="Stadium_ID" />
+                <ScalarProperty Name="Referee_ID" ColumnName="Referee_ID" />
+                <ScalarProperty Name="HomeTeam_ID" ColumnName="HomeTeam_ID" />
+                <ScalarProperty Name="AwayTeam_ID" ColumnName="AwayTeam_ID" />
+                <ScalarProperty Name="HomeScore" ColumnName="HomeScore" />
+                <ScalarProperty Name="AwayScore" ColumnName="AwayScore" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="MatchEvent">
+            <EntityTypeMapping TypeName="FootballChampionshipsModel.MatchEvent">
+              <MappingFragment StoreEntitySet="MatchEvent">
+                <ScalarProperty Name="Event_ID" ColumnName="Event_ID" />
+                <ScalarProperty Name="Match_ID" ColumnName="Match_ID" />
+                <ScalarProperty Name="EventType" ColumnName="EventType" />
+                <ScalarProperty Name="Minute" ColumnName="Minute" />
+                <ScalarProperty Name="Player_ID" ColumnName="Player_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Player">
+            <EntityTypeMapping TypeName="FootballChampionshipsModel.Player">
+              <MappingFragment StoreEntitySet="Player">
+                <ScalarProperty Name="Player_ID" ColumnName="Player_ID" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="Surname" ColumnName="Surname" />
+                <ScalarProperty Name="DateOfBirth" ColumnName="DateOfBirth" />
+                <ScalarProperty Name="Position" ColumnName="Position" />
+                <ScalarProperty Name="Team_ID" ColumnName="Team_ID" />
+                <ScalarProperty Name="ShirtNumber" ColumnName="ShirtNumber" />
+                <ScalarProperty Name="Nationality" ColumnName="Nationality" />
+                <ScalarProperty Name="Goals" ColumnName="Goals" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Referee">
+            <EntityTypeMapping TypeName="FootballChampionshipsModel.Referee">
+              <MappingFragment StoreEntitySet="Referee">
+                <ScalarProperty Name="Referee_ID" ColumnName="Referee_ID" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="Surname" ColumnName="Surname" />
+                <ScalarProperty Name="Country" ColumnName="Country" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Stadium">
+            <EntityTypeMapping TypeName="FootballChampionshipsModel.Stadium">
+              <MappingFragment StoreEntitySet="Stadium">
+                <ScalarProperty Name="Stadium_ID" ColumnName="Stadium_ID" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="City" ColumnName="City" />
+                <ScalarProperty Name="Capacity" ColumnName="Capacity" />
+                <ScalarProperty Name="Address" ColumnName="Address" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Standing">
+            <EntityTypeMapping TypeName="FootballChampionshipsModel.Standing">
+              <MappingFragment StoreEntitySet="Standing">
+                <ScalarProperty Name="Standing_ID" ColumnName="Standing_ID" />
+                <ScalarProperty Name="Champ_ID" ColumnName="Champ_ID" />
+                <ScalarProperty Name="Team_ID" ColumnName="Team_ID" />
+                <ScalarProperty Name="Played" ColumnName="Played" />
+                <ScalarProperty Name="Wins" ColumnName="Wins" />
+                <ScalarProperty Name="Draws" ColumnName="Draws" />
+                <ScalarProperty Name="Losses" ColumnName="Losses" />
+                <ScalarProperty Name="GoalsFor" ColumnName="GoalsFor" />
+                <ScalarProperty Name="GoalsAgainst" ColumnName="GoalsAgainst" />
+                <ScalarProperty Name="GoalDifference" ColumnName="GoalDifference" />
+                <ScalarProperty Name="Points" ColumnName="Points" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="sysdiagrams">
+            <EntityTypeMapping TypeName="FootballChampionshipsModel.sysdiagrams">
+              <MappingFragment StoreEntitySet="sysdiagrams">
+                <ScalarProperty Name="name" ColumnName="name" />
+                <ScalarProperty Name="principal_id" ColumnName="principal_id" />
+                <ScalarProperty Name="diagram_id" ColumnName="diagram_id" />
+                <ScalarProperty Name="version" ColumnName="version" />
+                <ScalarProperty Name="definition" ColumnName="definition" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Team">
+            <EntityTypeMapping TypeName="FootballChampionshipsModel.Team">
+              <MappingFragment StoreEntitySet="Team">
+                <ScalarProperty Name="Team_ID" ColumnName="Team_ID" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="City" ColumnName="City" />
+                <ScalarProperty Name="Champ_ID" ColumnName="Champ_ID" />
+                <ScalarProperty Name="FoundedYear" ColumnName="FoundedYear" />
+                <ScalarProperty Name="ShortName" ColumnName="ShortName" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <FunctionImportMapping FunctionImportName="GetPlayersByNationality" FunctionName="FootballChampionshipsModel.Store.GetPlayersByNationality">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="FootballChampionshipsModel.GetPlayersByNationality_Result">
+                <ScalarProperty Name="Ім_я" ColumnName="Ім'я" />
+                <ScalarProperty Name="Прізвище" ColumnName="Прізвище" />
+                <ScalarProperty Name="Клуб" ColumnName="Клуб" />
+                <ScalarProperty Name="Позиція" ColumnName="Позиція" />
+                <ScalarProperty Name="C_" ColumnName="№" />
+                <ScalarProperty Name="Голи" ColumnName="Голи" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="GetPlayersByPosition" FunctionName="FootballChampionshipsModel.Store.GetPlayersByPosition">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="FootballChampionshipsModel.GetPlayersByPosition_Result">
+                <ScalarProperty Name="Ім_я" ColumnName="Ім'я" />
+                <ScalarProperty Name="Прізвище" ColumnName="Прізвище" />
+                <ScalarProperty Name="Клуб" ColumnName="Клуб" />
+                <ScalarProperty Name="C_" ColumnName="№" />
+                <ScalarProperty Name="Громадянство" ColumnName="Громадянство" />
+                <ScalarProperty Name="Голи" ColumnName="Голи" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="GetPlayersByTeamName" FunctionName="FootballChampionshipsModel.Store.GetPlayersByTeamName">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="FootballChampionshipsModel.GetPlayersByTeamName_Result">
+                <ScalarProperty Name="C_" ColumnName="№" />
+                <ScalarProperty Name="Ім_я" ColumnName="Ім'я" />
+                <ScalarProperty Name="Прізвище" ColumnName="Прізвище" />
+                <ScalarProperty Name="Позиція" ColumnName="Позиція" />
+                <ScalarProperty Name="Громадянство" ColumnName="Громадянство" />
+                <ScalarProperty Name="Клуб" ColumnName="Клуб" />
+                <ScalarProperty Name="Голи" ColumnName="Голи" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="GetTopScorers" FunctionName="FootballChampionshipsModel.Store.GetTopScorers">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="FootballChampionshipsModel.GetTopScorers_Result">
+                <ScalarProperty Name="Ім_я" ColumnName="Ім'я" />
+                <ScalarProperty Name="Прізвище" ColumnName="Прізвище" />
+                <ScalarProperty Name="Клуб" ColumnName="Клуб" />
+                <ScalarProperty Name="Позиція" ColumnName="Позиція" />
+                <ScalarProperty Name="Забиті_м_ячі" ColumnName="Забиті м'ячі" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="GetTopScorersByChampionship" FunctionName="FootballChampionshipsModel.Store.GetTopScorersByChampionship">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="FootballChampionshipsModel.GetTopScorersByChampionship_Result">
+                <ScalarProperty Name="Ім_я" ColumnName="Ім'я" />
+                <ScalarProperty Name="Прізвище" ColumnName="Прізвище" />
+                <ScalarProperty Name="Клуб" ColumnName="Клуб" />
+                <ScalarProperty Name="Чемпіонат" ColumnName="Чемпіонат" />
+                <ScalarProperty Name="Голи" ColumnName="Голи" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="sp_alterdiagram" FunctionName="FootballChampionshipsModel.Store.sp_alterdiagram" />
+          <FunctionImportMapping FunctionImportName="sp_creatediagram" FunctionName="FootballChampionshipsModel.Store.sp_creatediagram" />
+          <FunctionImportMapping FunctionImportName="sp_dropdiagram" FunctionName="FootballChampionshipsModel.Store.sp_dropdiagram" />
+          <FunctionImportMapping FunctionImportName="sp_helpdiagramdefinition" FunctionName="FootballChampionshipsModel.Store.sp_helpdiagramdefinition">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="FootballChampionshipsModel.sp_helpdiagramdefinition_Result">
+                <ScalarProperty Name="version" ColumnName="version" />
+                <ScalarProperty Name="definition" ColumnName="definition" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="sp_helpdiagrams" FunctionName="FootballChampionshipsModel.Store.sp_helpdiagrams">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="FootballChampionshipsModel.sp_helpdiagrams_Result">
+                <ScalarProperty Name="Database" ColumnName="Database" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="Owner" ColumnName="Owner" />
+                <ScalarProperty Name="OwnerID" ColumnName="OwnerID" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="sp_renamediagram" FunctionName="FootballChampionshipsModel.Store.sp_renamediagram" />
+          <FunctionImportMapping FunctionImportName="sp_upgraddiagrams" FunctionName="FootballChampionshipsModel.Store.sp_upgraddiagrams" />
+          <FunctionImportMapping FunctionImportName="RefreshStandings" FunctionName="FootballChampionshipsModel.Store.RefreshStandings">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="FootballChampionshipsModel.RefreshStandings_Result">
+                <ScalarProperty Name="Місце" ColumnName="Місце" />
+                <ScalarProperty Name="Команда" ColumnName="Команда" />
+                <ScalarProperty Name="І" ColumnName="І" />
+                <ScalarProperty Name="В" ColumnName="В" />
+                <ScalarProperty Name="Н" ColumnName="Н" />
+                <ScalarProperty Name="П" ColumnName="П" />
+                <ScalarProperty Name="ЗМ" ColumnName="ЗМ" />
+                <ScalarProperty Name="ПМ" ColumnName="ПМ" />
+                <ScalarProperty Name="РМ" ColumnName="РМ" />
+                <ScalarProperty Name="Очки" ColumnName="Очки" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <EntitySetMapping Name="User">
+            <EntityTypeMapping TypeName="FootballChampionshipsModel.User">
+              <MappingFragment StoreEntitySet="User">
+                <ScalarProperty Name="Role" ColumnName="Role" />
+                <ScalarProperty Name="Email" ColumnName="Email" />
+                <ScalarProperty Name="Password" ColumnName="Password" />
+                <ScalarProperty Name="Login" ColumnName="Login" />
+                <ScalarProperty Name="User_ID" ColumnName="User_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="false" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

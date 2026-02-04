@@ -1,0 +1,394 @@
+﻿@model FootballManager.Web.Models.Championship
+
+@{
+    ViewBag.Title = "Деталі чемпіонату";
+    bool isAdmin = Session["Role"]?.ToString() == "Admin";
+    bool isUser = Session["Role"]?.ToString() == "User" || isAdmin;
+}
+
+<div class="container mt-4">
+    <div class="text-center mb-4">
+        <h2 class="display-5 fw-bold text-primary">@ViewBag.ChampName</h2>
+        <p class="text-muted">Керування турнірною таблицею, розкладом матчів та гравцями</p>
+    </div>
+
+    @* Навігаційні вкладки *@
+    <ul class="nav nav-tabs shadow-sm" id="champTabs" role="tablist" style="background-color: #f8f9fa; border-radius: 8px 8px 0 0;">
+        <li class="nav-item" role="presentation">
+            <button class="nav-link active fw-bold" id="table-tab" data-bs-toggle="tab" data-bs-target="#standings" type="button" role="tab">🏆 Таблиця</button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link fw-bold" id="fixtures-tab" data-bs-toggle="tab" data-bs-target="#calendar" type="button" role="tab">📅 Розклад</button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link fw-bold" id="scorers-tab" data-bs-toggle="tab" data-bs-target="#scorers" type="button" role="tab">⚽ Бомбардири</button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link fw-bold" id="teams-tab" data-bs-toggle="tab" data-bs-target="#teams" type="button" role="tab">🛡️ Команди</button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link fw-bold" id="players-tab" data-bs-toggle="tab" data-bs-target="#players-list" type="button" role="tab">👤 Гравці</button>
+        </li>
+    </ul>
+
+    <div class="tab-content border border-top-0 p-4 bg-white shadow-sm rounded-bottom" id="champTabsContent">
+
+        @* --- ВКЛАДКА 1: ТУРНІРНА ТАБЛИЦЯ --- *@
+        <div class="tab-pane fade show active" id="standings" role="tabpanel">
+            <div class="d-flex justify-content-between align-items-center mb-3 mt-2">
+                <h5 class="mb-0 text-muted text-uppercase small">Поточне положення</h5>
+
+                @if (isAdmin)
+                {
+                    <a href="@Url.Action("CreateTeam", "ChampionshipDetails", new { champId = Model.Champ_ID })" class="btn btn-primary btn-sm fw-bold shadow-sm">
+                        + Нова команда
+                    </a>
+                }
+            </div>
+
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mt-2">
+                    <thead class="table-dark">
+                        <tr>
+                            <th class="text-center">#</th>
+                            <th>Команда</th>
+                            <th class="text-center">І</th>
+                            <th class="text-center">В</th>
+                            <th class="text-center">Н</th>
+                            <th class="text-center">П</th>
+                            <th class="text-center">ЗМ-ПМ</th>
+                            <th class="text-center">РМ</th>
+                            <th class="text-center">Очки</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in ViewBag.Standings)
+                        {
+                            <tr>
+                                <td class="text-center fw-bold">@item.Місце</td>
+                                <td><span class="fs-5">@item.Команда</span></td>
+                                <td class="text-center">@item.І</td>
+                                <td class="text-center text-success">@item.В</td>
+                                <td class="text-center text-warning">@item.Н</td>
+                                <td class="text-center text-danger">@item.П</td>
+                                <td class="text-center small">@item.ЗМ - @item.ПМ</td>
+                                <td class="text-center">@(item.ЗМ - item.ПМ)</td>
+                                <td class="text-center">
+                                    <span class="badge bg-primary fs-6">@item.Очки</span>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        @* --- ВКЛАДКА 2: РОЗКЛАД МАТЧІВ --- *@
+        <div class="tab-pane fade" id="calendar" role="tabpanel">
+            <div class="d-flex justify-content-between align-items-center mb-4 mt-2">
+                <h5 class="mb-0">📅 Календар ігор (Тур @ViewBag.CurrentRound)</h5>
+                <div class="d-flex gap-3 align-items-center">
+
+                    @if (isAdmin)
+                    {
+                        <a href="@Url.Action("CreateMatch", "ChampionshipDetails", new { champId = Model.Champ_ID })" class="btn btn-success btn-sm fw-bold shadow-sm">
+                            + Створити матч
+                        </a>
+                    }
+
+                    @using (Html.BeginForm("Details", "ChampionshipDetails", FormMethod.Get, new { @class = "row g-2 align-items-center" }))
+                    {
+                        @Html.Hidden("id", Model.Champ_ID)
+                        <div class="col-auto">
+                            <label class="small fw-bold text-muted">Тур:</label>
+                        </div>
+                        <div class="col-auto">
+                            <select name="round" class="form-select form-select-sm border-primary shadow-sm" onchange="this.form.submit()">
+                                @foreach (var r in ViewBag.Rounds)
+                                {
+                                    <option value="@r" @(ViewBag.CurrentRound == r ? "selected" : "")>@r</option>
+                                }
+                            </select>
+                        </div>
+                    }
+                </div>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table table-borderless align-middle">
+                    <thead class="border-bottom bg-light">
+                        <tr class="text-muted small">
+                            <th>ДАТА</th>
+                            <th class="text-end">ГОСПОДАРІ</th>
+                            <th class="text-center">РАХУНОК</th>
+                            <th class="text-start">ГОСТІ</th>
+                            <th class="text-end">@if (isAdmin)
+                            {<span>ДІЇ</span>}</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var m in ViewBag.Matches)
+                        {
+                            string hName = (m.Team != null && m.Team.Team_ID == m.HomeTeam_ID) ? m.Team.Name : m.Team1.Name;
+                            string aName = (m.Team != null && m.Team.Team_ID == m.AwayTeam_ID) ? m.Team.Name : m.Team1.Name;
+
+                            <tr class="border-bottom">
+                                <td class="small">@m.MatchDate.ToString("dd.MM HH:mm")</td>
+                                <td class="text-end fw-bold">@hName</td>
+                                <td class="text-center">
+                                    <a href="@Url.Action("MatchDetails", "ChampionshipDetails", new { id = m.Match_ID })"
+                                       class="btn btn-sm btn-outline-dark px-3 fw-bold shadow-sm">
+                                        @m.HomeScore : @m.AwayScore
+                                    </a>
+                                </td>
+                                <td class="text-start fw-bold">@aName</td>
+                                <td class="text-end">
+                                    @if (isAdmin)
+                                    {
+                                        using (Html.BeginForm("DeleteMatch", "ChampionshipDetails", new { id = m.Match_ID }, FormMethod.Post, new { onsubmit = "return confirm('Ви впевнені, що хочете видалити цей матч? Усі голи будуть також видалені!');" }))
+                                        {
+                                            @Html.AntiForgeryToken()
+                                            <button type="submit" class="btn btn-sm btn-outline-danger border-0" title="Видалити матч">
+                                                🗑️
+                                            </button>
+                                        }
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        @* --- ВКЛАДКА 3: БОМБАРДИРИ --- *@
+        <div class="tab-pane fade" id="scorers" role="tabpanel">
+            <div class="row justify-content-center">
+                <div class="col-md-9 mt-3">
+                    <table class="table table-hover mt-2 shadow-sm">
+                        <thead class="table-success">
+                            <tr>
+                                <th>Гравець</th>
+                                <th>Команда</th>
+                                <th class="text-center">Голи</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var s in ViewBag.TopScorers)
+                            {
+                                <tr>
+                                    <td><span class="fw-bold">@s.Прізвище</span> @s.Ім_я</td>
+                                    <td>@s.Клуб</td>
+                                    <td class="text-center fw-bold text-danger fs-5">@s.Голи</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        @* --- ВКЛАДКА 4: СПИСОК КОМАНД --- *@
+        <div class="tab-pane fade" id="teams" role="tabpanel">
+            <div class="row row-cols-1 row-cols-md-3 g-4 mt-2">
+                @foreach (var team in ViewBag.Teams)
+                {
+                    <div class="col">
+                        <div class="card h-100 shadow-sm border-0 bg-light">
+                            @if (isAdmin)
+                            {
+                                <div style="position: absolute; top: 10px; right: 10px; z-index: 10;">
+                                    <a href="@Url.Action("EditTeam", "ChampionshipDetails", new { id = team.Team_ID })"
+                                       class="btn btn-sm btn-outline-warning border-0" title="Редагувати команду">
+                                        <span style="font-size: 1.1rem;">✎</span>
+                                    </a>
+                                    @using (Html.BeginForm("DeleteTeam", "ChampionshipDetails", new { id = team.Team_ID }, FormMethod.Post,
+                                        new { onsubmit = "return confirm('Ви впевнені, що хочете видалити команду " + team.Name + " та всіх її гравців?');" }))
+                                    {
+                                        @Html.AntiForgeryToken()
+                                        <button type="submit" class="btn btn-sm btn-outline-danger border-0" title="Видалити команду">
+                                            <span style="font-size: 1.1rem;">&times;</span>
+                                        </button>
+                                    }
+                                </div>
+                            }
+                            <div class="card-body text-center">
+                                <div class="display-6 mb-2">🛡️</div>
+                                <h5 class="card-title fw-bold text-primary">@team.Name</h5>
+                                <p class="card-text text-muted small">
+                                    <strong>Коротка назва:</strong> @team.ShortName <br />
+                                    <strong>Місто:</strong> @(team.City ?? "Не вказано")
+                                </p>
+                            </div>
+                            <div class="card-footer bg-transparent border-0 pb-3 text-center">
+                                @if (Session["UserName"] != null)
+                                {
+                                    @Html.ActionLink("Склад команди", "TeamDetails", "ChampionshipDetails",
+                                             new { id = team.Team_ID },
+                                             new { @class = "btn btn-sm btn-primary w-100 shadow-sm fw-bold" })
+                                }
+                                else
+                                {
+                                    @* Повідомлення для гостей *@
+                                    <div class="alert alert-light border shadow-sm py-2 mb-0 small">
+                                        <i class="bi bi-lock-fill text-warning"></i>
+                                        <span class="text-muted">Увійдіть, щоб бачити склад</span>
+                                    </div>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+            @if (!((List<FootballManager.Web.Models.Team>)ViewBag.Teams).Any())
+            {
+                <div class="alert alert-warning mt-4 text-center">У цьому чемпіонаті ще немає жодної команди.</div>
+            }
+        </div>
+
+        @* --- ВКЛАДКА 5: ПОШУК ГРАВЦІВ --- *@
+        <div class="tab-pane fade" id="players-list" role="tabpanel">
+
+            @if (isUser)
+            {
+                <div class="card bg-light border-0 shadow-sm mb-4 mt-3">
+                    <div class="card-body">
+                        @using (Html.BeginForm("Details", "ChampionshipDetails", FormMethod.Get, new { @class = "row g-3 align-items-center" }))
+                        {
+                            @Html.Hidden("id", Model.Champ_ID)
+                            <div class="col-md-4">
+                                <label class="small fw-bold text-muted">Пошуковий запит:</label>
+                                <input type="text" name="searchTerm" class="form-control shadow-sm" placeholder="Прізвище, країна або клуб..." value="@ViewBag.SearchTerm" />
+                            </div>
+                            <div class="col-md-3">
+                                <label class="small fw-bold text-muted">Шукати за:</label>
+                                <select name="searchType" class="form-select shadow-sm">
+                                    <option value="Team" @(ViewBag.SearchType == "Team" ? "selected" : "")>Клубом</option>
+                                    <option value="Position" @(ViewBag.SearchType == "Position" ? "selected" : "")>Позицією</option>
+                                    <option value="Nationality" @(ViewBag.SearchType == "Nationality" ? "selected" : "")>Громадянством</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3 align-self-end">
+                                <button type="submit" class="btn btn-primary w-100 shadow-sm">🔍 Знайти</button>
+                            </div>
+                            <div class="col-md-2 align-self-end">
+                                <a href="@Url.Action("Details", new { id = Model.Champ_ID })" class="btn btn-outline-secondary w-100 shadow-sm">Скинути</a>
+                            </div>
+                        }
+                    </div>
+                </div>
+            }
+            else
+            {
+                <div class="alert alert-info mt-3 shadow-sm border-0">
+                    <i class="bi bi-info-circle me-2"></i> Будь ласка, <a href="@Url.Action("Login", "Account")" class="fw-bold">увійдіть</a>, щоб користуватися пошуком гравців за національністю, позицією або командою.
+                </div>
+            }
+
+            <div class="table-responsive">
+                <table class="table table-hover align-middle bg-white border shadow-sm">
+                    <thead class="table-dark">
+                        <tr>
+                            <th class="text-center">№</th>
+                            <th>Гравець</th>
+                            <th>Клуб</th>
+                            <th>Позиція</th>
+                            <th>Громадянство</th>
+                            <th class="text-center">⚽ Голи</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (ViewBag.AllPlayers != null && ((List<FootballManager.Web.Models.Player>)ViewBag.AllPlayers).Any())
+                        {
+                            foreach (var p in ViewBag.AllPlayers)
+                            {
+                                <tr>
+                                    <td class="text-center fw-bold text-muted">@p.ShirtNumber</td>
+                                    <td><strong>@p.Surname</strong> @p.Name</td>
+                                    <td><span class="badge bg-info text-dark">@p.Team.Name</span></td>
+                                    <td>@p.Position</td>
+                                    <td>@p.Nationality</td>
+                                    <td class="text-center fw-bold text-danger">@p.Goals</td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="6" class="text-center py-4 text-muted">За вашим запитом гравців не знайдено або даних ще немає.</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="mt-4 mb-5 text-start">
+        <a href="@Url.Action("Index", "Home")" class="btn btn-outline-secondary btn-sm shadow-sm">
+            ← Назад до списку ліг
+        </a>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const urlParams = new URLSearchParams(window.location.search);
+
+            // Пріоритет вкладкам при завантаженні
+            if (urlParams.has('searchTerm')) {
+                var playersTab = document.querySelector('#players-tab');
+                var tab = new bootstrap.Tab(playersTab);
+                tab.show();
+            } else if (urlParams.has('round')) {
+                var fixturesTab = document.querySelector('#fixtures-tab');
+                var tab = new bootstrap.Tab(fixturesTab);
+                tab.show();
+            }
+        });
+    </script>
+}
+
+<style>
+    .nav-tabs .nav-link.active {
+        color: #0d6efd !important;
+        border-bottom: 3px solid #0d6efd !important;
+    }
+
+    .nav-tabs .nav-link {
+        color: #495057;
+        border: none;
+        padding: 12px 20px;
+    }
+
+    .table-hover tbody tr:hover {
+        background-color: rgba(13, 110, 253, 0.05);
+    }
+
+    .form-select-sm {
+        width: auto;
+        min-width: 80px;
+    }
+
+    .btn-outline-danger:hover {
+        background-color: #dc3545;
+        color: white;
+    }
+
+    #teams .card {
+        transition: transform 0.2s ease;
+        border-radius: 12px;
+    }
+
+        #teams .card:hover {
+            transform: scale(1.03);
+            background-color: #ffffff !important;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1) !important;
+        }
+
+    .badge.bg-info {
+        font-size: 0.85rem;
+    }
+</style>

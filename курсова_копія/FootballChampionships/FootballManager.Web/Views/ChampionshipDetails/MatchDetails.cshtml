@@ -1,0 +1,144 @@
+﻿@model FootballManager.Web.Models.Match
+
+@{
+    ViewBag.Title = "Деталі матчу";
+    var goalEvents = ViewBag.GoalEvents as IEnumerable<FootballManager.Web.Models.MatchEvent>;
+    bool isAdmin = Session["Role"]?.ToString() == "Admin";
+
+    // Визначаємо назви команд відповідно до їхніх ID
+    var homeTeamName = Model.Team?.Team_ID == Model.HomeTeam_ID ? Model.Team.Name : Model.Team1.Name;
+    var awayTeamName = Model.Team?.Team_ID == Model.AwayTeam_ID ? Model.Team.Name : Model.Team1.Name;
+}
+
+<div class="container mt-4">
+    <div class="card shadow-sm border-0">
+        @* ГОЛОВНИЙ ХЕДЕР З РАХУНКОМ ТА УПРАВЛІННЯМ *@
+        <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center py-3">
+            <h4 class="mb-0">
+                <span class="text-info">@homeTeamName</span>
+                <span class="mx-3 px-3 py-1 bg-secondary rounded">@Model.HomeScore : @Model.AwayScore</span>
+                <span class="text-warning">@awayTeamName</span>
+            </h4>
+
+            <div class="d-flex gap-2">
+                @* Управління доступне ТІЛЬКИ АДМІНУ і тільки якщо матч не завершено *@
+                @if (isAdmin && !Model.IsFinished)
+                {
+                    @* Форма завершення матчу *@
+                    using (Html.BeginForm("FinishMatch", "ChampionshipDetails", new { id = Model.Match_ID }, FormMethod.Post, new { style = "display:inline;" }))
+                    {
+                        @Html.AntiForgeryToken()
+                        <button type="submit" class="btn btn-primary btn-sm fw-bold shadow-sm" onclick="return confirm('Завершити матч? Після цього результат буде враховано в таблиці.');">
+                            ✅ Завершити матч
+                        </button>
+                    }
+
+                    @* Кнопка додавання гола *@
+                    <a href="@Url.Action("AddGoal", "ChampionshipDetails", new { matchId = Model.Match_ID })" class="btn btn-success btn-sm fw-bold shadow-sm">
+                        + Додати гол ⚽
+                    </a>
+                }
+                else if (Model.IsFinished)
+                {
+                    <span class="badge bg-success p-2 fs-6 shadow-sm">Матч завершено</span>
+                }
+            </div>
+        </div>
+
+        <div class="card-body bg-light">
+            <div class="row">
+                @* БЛОК ГОСПОДАРІВ *@
+                <div class="col-md-6 border-end">
+                    <h6 class="text-muted text-uppercase small mb-3 text-center">Автори голів (@homeTeamName)</h6>
+                    <div class="pe-3">
+                        @foreach (var goal in goalEvents.Where(e => e.Player.Team_ID == Model.HomeTeam_ID))
+                        {
+                            <div class="d-flex justify-content-between align-items-center mb-2 p-2 bg-white rounded shadow-sm border-start border-info border-4">
+                                <span>⚽ <strong>@goal.Minute'</strong> @goal.Player.Surname</span>
+
+                                @if (isAdmin && !Model.IsFinished)
+                                {
+                                    <div class="btn-group">
+                                        
+
+                                        @* ВИПРАВЛЕНО: параметр змінено з eventId на id *@
+                                        @using (Html.BeginForm("DeleteGoal", "ChampionshipDetails", new { id = goal.Event_ID }, FormMethod.Post, new { onsubmit = "return confirm('Видалити цей гол?');", style = "display:inline;" }))
+                                        {
+                                            @Html.AntiForgeryToken()
+                                            <button type="submit" class="btn btn-sm btn-outline-danger" title="Видалити">×</button>
+                                        }
+                                    </div>
+                                }
+                            </div>
+                        }
+                    </div>
+                </div>
+
+                @* БЛОК ГОСТЕЙ *@
+                <div class="col-md-6">
+                    <h6 class="text-muted text-uppercase small mb-3 text-center">Автори голів (@awayTeamName)</h6>
+                    <div class="ps-3">
+                        @foreach (var goal in goalEvents.Where(e => e.Player.Team_ID == Model.AwayTeam_ID))
+                        {
+                            <div class="d-flex justify-content-between align-items-center mb-2 p-2 bg-white rounded shadow-sm border-end border-warning border-4">
+                                @if (isAdmin && !Model.IsFinished)
+                                {
+                                    <div class="btn-group">
+                                        @* ВИПРАВЛЕНО: параметр змінено з eventId на id *@
+                                        @using (Html.BeginForm("DeleteGoal", "ChampionshipDetails", new { id = goal.Event_ID }, FormMethod.Post, new { onsubmit = "return confirm('Видалити цей гол?');", style = "display:inline;" }))
+                                        {
+                                            @Html.AntiForgeryToken()
+                                            <button type="submit" class="btn btn-sm btn-outline-danger" title="Видалити">×</button>
+                                        }
+                                        
+                                    </div>
+                                }
+                                <span>@goal.Player.Surname <strong>(@goal.Minute')</strong> ⚽</span>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card-footer bg-white py-3">
+            <div class="row text-center text-muted small">
+                <div class="col-md-4">
+                    <strong>🏟️ Стадіон:</strong> @(Model.Stadium != null ? Model.Stadium.Name : "Не вказано")
+                </div>
+                <div class="col-md-4">
+                    <strong>⚖️ Арбітр:</strong> @(Model.Referee != null ? Model.Referee.Surname : "Не вказано")
+                </div>
+                <div class="col-md-4">
+                    <strong>📅 Дата:</strong> @Model.MatchDate.ToString("dd.MM.yyyy HH:mm")
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="mt-4">
+        <a href="@Url.Action("Details", new { id = Model.Champ_ID })" class="btn btn-outline-secondary shadow-sm">
+            ← Назад до таблиці чемпіонату
+        </a>
+    </div>
+</div>
+
+<style>
+    .btn-group .btn {
+        padding: 0.1rem 0.4rem;
+        font-size: 0.85rem;
+    }
+
+    .card {
+        border-radius: 12px;
+        overflow: hidden;
+    }
+
+    .border-4 {
+        border-width: 4px !important;
+    }
+
+    .card-header .btn-sm {
+        padding: 0.4rem 0.8rem;
+    }
+</style>

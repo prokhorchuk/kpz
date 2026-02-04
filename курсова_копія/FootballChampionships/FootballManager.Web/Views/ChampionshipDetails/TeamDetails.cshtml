@@ -1,0 +1,134 @@
+﻿@model IEnumerable<FootballManager.Web.Models.Player>
+
+@{
+    ViewBag.Title = "Склад команди " + ViewBag.TeamName;
+    // Перевірка ролі користувача із сесії
+    bool isAdmin = Session["Role"]?.ToString() == "Admin";
+}
+
+<div class="container mt-4">
+    @* Верхня панель з назвою команди та кнопками керування *@
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold text-primary mb-0">🛡️ @ViewBag.TeamName</h2>
+            <p class="text-muted">Повний склад гравців та статистика</p>
+        </div>
+        <div class="d-flex gap-2">
+            @if (isAdmin)
+            {
+                <a href="@Url.Action("AddPlayer", "ChampionshipDetails", new { teamId = ViewBag.Team_ID })" class="btn btn-success shadow-sm fw-bold">
+                    + Додати гравця
+                </a>
+            }
+            <a href="@Url.Action("Details", "ChampionshipDetails", new { id = ViewBag.ChampId })" class="btn btn-outline-secondary shadow-sm">
+                ← Назад до ліги
+            </a>
+        </div>
+    </div>
+
+    @if (Model != null && Model.Any())
+    {
+        <div class="table-responsive shadow-sm rounded">
+            <table class="table table-hover align-middle bg-white mb-0">
+                <thead class="table-dark">
+                    <tr>
+                        <th class="text-center" style="width: 50px;">#</th>
+                        <th>Гравець</th>
+                        <th>Позиція</th>
+                        <th>Національність</th>
+                        <th class="text-center">⚽ Голи</th>
+                        @if (isAdmin)
+                        {
+                            <th class="text-end" style="width: 100px;">Дії</th>
+                        }
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var p in Model)
+                    {
+                        <tr>
+                            <td class="text-center fw-bold text-muted">@p.ShirtNumber</td>
+                            <td>
+                                <span class="fw-bold">@p.Surname</span> @p.Name
+                            </td>
+                            <td>
+                                <span class="badge @(GetPositionBadgeClass(p.Position))">@p.Position</span>
+                            </td>
+                            <td>@p.Nationality</td>
+                            <td class="text-center fw-bold text-danger fs-5">@p.Goals</td>
+
+                            @if (isAdmin)
+                            {
+                                <td class="text-end">
+                                    @using (Html.BeginForm("DeletePlayer", "ChampionshipDetails", new { id = p.Player_ID }, FormMethod.Post, new { onsubmit = "return confirm('Ви впевнені, що хочете видалити гравця " + p.Surname + " з бази даних?');" }))
+                                    {
+                                        @Html.AntiForgeryToken()
+                                        <button type="submit" class="btn btn-sm btn-outline-danger border-0" title="Видалити гравця">
+                                            <i class="bi bi-trash"></i> 🗑️
+                                        </button>
+                                    }
+                                </td>
+                            }
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-info text-center py-5 shadow-sm border-0">
+            <h4 class="fw-bold">Гравців ще не додано</h4>
+            <p class="mb-0">У базі даних поки немає інформації про склад цієї команди.</p>
+        </div>
+    }
+</div>
+
+@* Допоміжна функція для розфарбовування бейджів позицій *@
+@helper GetPositionBadgeClass(string position)
+{
+    switch (position?.ToLower())
+    {
+        case "goalkeeper":
+        case "воротар":
+            @:bg-warning text-dark
+            break;
+        case "defender":
+        case "захисник":
+            @:bg-primary
+            break;
+        case "midfielder":
+        case "півзахисник":
+            @:bg-success
+            break;
+        case "forward":
+        case "нападник":
+            @:bg-danger
+            break;
+        default:
+            @:bg-secondary
+            break;
+    }
+}
+
+<style>
+    /* Стилізація таблиці */
+    .table thead th {
+        border: none;
+        padding: 15px;
+    }
+
+    .table tbody td {
+        padding: 12px 15px;
+        border-color: #f1f1f1;
+    }
+
+    .badge {
+        font-size: 0.85rem;
+        padding: 0.5em 0.8em;
+    }
+
+    .table-hover tbody tr:hover {
+        background-color: rgba(13, 110, 253, 0.03);
+    }
+</style>

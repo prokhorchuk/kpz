@@ -1,0 +1,56 @@
+﻿@model FootballManager.Web.Models.Player
+
+@{
+    ViewBag.Title = "Додати гравця";
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow">
+                <div class="card-header bg-success text-white">
+                    <h4 class="mb-0">Новий гравець для @ViewBag.TeamName</h4>
+                </div>
+                <div class="card-body">
+                    @using (Html.BeginForm())
+                    {
+                        @Html.AntiForgeryToken()
+                        @Html.Hidden("Team_ID", (int)ViewBag.Team_ID)
+
+                        <div class="mb-3">
+                            <label class="form-label">Прізвище</label>
+                            @Html.EditorFor(m => m.Surname, new { htmlAttributes = new { @class = "form-control" } })
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Ім'я</label>
+                            @Html.EditorFor(m => m.Name, new { htmlAttributes = new { @class = "form-control" } })
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Позиція</label>
+                                @Html.DropDownListFor(m => m.Position, new SelectList(new[] { "Goalkeeper", "Defender", "Midfielder", "Forward" }), "-- Оберіть --", new { @class = "form-select" })
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Номер</label>
+                                @Html.EditorFor(m => m.ShirtNumber, new { htmlAttributes = new { @class = "form-control", type = "number" } })
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Національність</label>
+                            @Html.EditorFor(m => m.Nationality, new { htmlAttributes = new { @class = "form-control" } })
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Дата народження</label>
+                            @Html.EditorFor(m => m.DateOfBirth, new { htmlAttributes = new { @class = "form-control", type = "date" } })
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-success">Додати до складу</button>
+                            <a href="@Url.Action("TeamDetails", new { id = ViewBag.Team_ID })" class="btn btn-light">Скасувати</a>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

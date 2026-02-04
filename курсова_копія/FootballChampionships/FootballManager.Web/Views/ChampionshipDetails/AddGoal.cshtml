@@ -1,0 +1,46 @@
+﻿@model FootballManager.Web.Models.MatchEvent
+
+@{
+    ViewBag.Title = "Додати гол";
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-sm">
+                <div class="card-header bg-success text-white">
+                    <h4 class="mb-0">⚽ Реєстрація взяття воріт</h4>
+                </div>
+                <div class="card-body">
+                    @using (Html.BeginForm())
+                    {
+                        @Html.AntiForgeryToken()
+
+                        @Html.Hidden("Match_ID", (int)ViewBag.Match_ID)
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Автор гола</label>
+                            @Html.DropDownList("Player_ID", null, "-- Оберіть гравця --", new { @class = "form-select" })
+                            @Html.ValidationMessageFor(model => model.Player_ID, "", new { @class = "text-danger" })
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Хвилина</label>
+                            @Html.EditorFor(model => model.Minute, new { htmlAttributes = new { @class = "form-control", placeholder = "Наприклад: 45", type = "number", min = "1", max = "125" } })
+                            @Html.ValidationMessageFor(model => model.Minute, "", new { @class = "text-danger" })
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-success">Підтвердити гол</button>
+                            @Html.ActionLink("Скасувати", "MatchDetails", new { id = ViewBag.Match_ID }, new { @class = "btn btn-outline-secondary" })
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}

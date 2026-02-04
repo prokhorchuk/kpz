@@ -1,0 +1,49 @@
+﻿@model FootballManager.Web.Models.Team
+@{ ViewBag.Title = "Редагувати команду"; }
+
+<div class="container mt-4">
+    <div class="card shadow border-0">
+        <div class="card-header bg-primary text-white">
+            <h4 class="mb-0">🛡️ Редагування: @Model.Name</h4>
+        </div>
+        <div class="card-body bg-light">
+            @using (Html.BeginForm())
+            {
+                @Html.AntiForgeryToken()
+                @Html.HiddenFor(model => model.Team_ID)
+                @Html.HiddenFor(model => model.Champ_ID)
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="fw-bold">Назва команди (унікальна)</label>
+                        @Html.TextBoxFor(m => m.Name, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(m => m.Name, "", new { @class = "text-danger small" })
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="fw-bold">Коротка назва (ShortName)</label>
+                        @Html.TextBoxFor(m => m.ShortName, new { @class = "form-control", maxlength = "10" })
+                        @Html.ValidationMessageFor(m => m.ShortName, "", new { @class = "text-danger small" })
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="fw-bold">Місто</label>
+                        @Html.TextBoxFor(m => m.City, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(m => m.City, "", new { @class = "text-danger small" })
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="fw-bold">Рік заснування (1801-2025)</label>
+                        @Html.TextBoxFor(m => m.FoundedYear, new { @class = "form-control", type = "number" })
+                        @Html.ValidationMessageFor(m => m.FoundedYear, "", new { @class = "text-danger small" })
+                    </div>
+                </div>
+
+                <div class="mt-4 border-top pt-3 text-end">
+                    <a href="@Url.Action("Details", new { id = Model.Champ_ID })" class="btn btn-outline-secondary me-2">Скасувати</a>
+                    <button type="submit" class="btn btn-primary px-5 shadow-sm">Зберегти зміни</button>
+                </div>
+            }
+        </div>
+    </div>
+</div>

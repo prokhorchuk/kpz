@@ -1,0 +1,107 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewBag.Title - Football Manager</title>
+
+    @* Стилі *@
+    @Styles.Render("~/Content/css")
+    @Scripts.Render("~/bundles/modernizr")
+
+    @* Bootstrap Icons & Google Fonts *@
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        .navbar-brand {
+            letter-spacing: -0.5px;
+        }
+
+        .dropdown-item i {
+            margin-right: 10px;
+        }
+
+        .nav-link.active-custom {
+            color: #fff !important;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-dark bg-dark shadow-sm py-2">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-uppercase" href="@Url.Action("Index", "Home")">
+                <i class="bi bi-trophy-fill text-warning me-2"></i>Футбольний Менеджер
+            </a>
+
+            <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target=".navbar-collapse"
+                    aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse d-sm-inline-flex justify-content-between">
+                <ul class="navbar-nav flex-grow-1">
+                    <li class="nav-item">
+                        <a class="nav-link" href="@Url.Action("Index", "Home")">Головна</a>
+                    </li>
+                </ul>
+
+                @* Блок авторизації *@
+                <ul class="navbar-nav align-items-center">
+                    @if (Session["UserName"] != null)
+                    {
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle text-white border border-secondary rounded-pill px-3"
+                               href="#" id="userMenu" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                <i class="bi bi-person-circle me-1"></i>
+                                <strong>@Session["UserName"]</strong>
+                                <span class="badge @(Session["Role"]?.ToString() == "Admin" ? "bg-danger" : "bg-success") ms-1">@Session["Role"]</span>
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-end shadow-lg mt-2 border-0" aria-labelledby="userMenu">
+                                <li>
+                                    <a class="dropdown-item text-danger fw-bold" href="@Url.Action("Logout", "Account")">
+                                        <i class="bi bi-box-arrow-right"></i> Вийти
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+                    }
+                    else
+                    {
+                        <li class="nav-item">
+                            <a class="nav-link px-3" href="@Url.Action("Login", "Account")">Увійти</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="btn btn-primary btn-sm rounded-pill px-4 ms-lg-2" href="@Url.Action("Register", "Account")">Реєстрація</a>
+                        </li>
+                    }
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container body-content mt-4">
+        @RenderBody()
+
+        <footer class="mt-5 py-4 border-top text-center text-muted">
+            <p class="mb-0">&copy; @DateTime.Now.Year - Football Manager CRM. Всі права захищені.</p>
+        </footer>
+    </div>
+
+    @* Основні скрипти *@
+    @Scripts.Render("~/bundles/jquery")
+
+    @* ПІДКЛЮЧАЄМО BOOTSTRAP BUNDLE (з Popper.js) ЧЕРЕЗ CDN ДЛЯ ГАРАНТОВАНОЇ РОБОТИ DROPDOWN *@
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    @* Рідний бандл (можна залишити, якщо він не конфліктує) *@
+    @* @Scripts.Render("~/bundles/bootstrap") *@
+
+    @RenderSection("scripts", required: false)
+</body>
+</html>
